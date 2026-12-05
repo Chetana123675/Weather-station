@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="logo"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+    <h1>Weather Station</h1>
+    <p class="sub">Enter a city to see the latest weather</p>
+
+    <form method="POST" action="/weather" id="weatherForm" novalidate>
+      <label for="city"><i class="fa-solid fa-city"></i> City Name</label>
+      <input type="text" id="city" name="city" placeholder="e.g. Mumbai, Delhi" value="<%= city %>"
+             class="<%= error && !weather ? 'invalid' : '' %>" autocomplete="off" autofocus>
+      <% if (error) { %><div class="error"><i class="fa-solid fa-circle-exclamation"></i> <%= error %></div><% } %>
+      <button type="submit" id="submitBtn"><i class="fa-solid fa-magnifying-glass"></i> Get Weather</button>
+    </form>
+
+    <% if (weather) { %>
+    <section class="result">
+      <div class="place"><i class="fa-solid fa-location-dot"></i> <%= weather.city %><span><%= weather.region %></span></div>
+      <div class="main">
+        <i class="fa-solid <%= weather.icon %> big"></i>
+        <div>
+          <div class="temp"><%= weather.temperature %>°C</div>
+          <div class="cond"><%= weather.condition %></div>
+        </div>
+      </div>
+      <div class="details">
+        <div><i class="fa-solid fa-temperature-half"></i><b><%= weather.feelsLike %>°C</b><small>Feels like</small></div>
+        <div><i class="fa-solid fa-droplet"></i><b><%= weather.humidity %>%</b><small>Humidity</small></div>
+        <div><i class="fa-solid fa-wind"></i><b><%= weather.windSpeed %> km/h <%= weather.windDir %></b><small>Wind</small></div>
+        <div><i class="fa-solid fa-gauge-high"></i><b><%= weather.pressure %> hPa</b><small>Pressure</small></div>
+        <div><i class="fa-solid fa-cloud-rain"></i><b><%= weather.precipitation %> mm</b><small>Rainfall</small></div>
+        <div><i class="fa-regular fa-clock"></i><b><%= weather.time.slice(11) %></b><small>Local time</small></div>
+      </div>
+      <h3>3-day forecast</h3>
+      <div class="forecast">
+        <% weather.forecast.forEach(f => { %>
+          <div><span><%= f.day %></span><i class="fa-solid <%= f.icon %>"></i>
+          <b><%= f.max %>° / <%= f.min %>°</b><small>💧 <%= f.rain %>%</small></div>
+        <% }) %>
+      </div>
+    </section>
+    <% } %>
+  </div>
+  <script src="/js/main.js"></script>
+</body>
+</html>

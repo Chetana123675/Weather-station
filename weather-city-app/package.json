@@ -1,0 +1,13 @@
+{
+  "name": "weather-station-system",
+  "version": "2.0.0",
+  "description": "Enter a city and get live weather - Node.js + Express",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-validator": "^7.1.0"
+  }
+}
