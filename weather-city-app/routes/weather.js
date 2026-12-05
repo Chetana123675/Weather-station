@@ -10,6 +10,8 @@ const page = (res, status, data) =>
 router.get('/', (req, res) => page(res, 200, {}));
 
 // Form submission (POST) with server-side validation
+// If someone opens /weather directly (or refreshes), send them to the home page
+router.get('/weather', (req, res) => res.redirect('/'));
 router.post('/weather', validateCityBody, collectErrors, async (req, res, next) => {
   const city = (req.body.city || '').trim();
   if (req.validationErrors) return page(res, 422, { city, error: req.validationErrors.city });
