@@ -10,9 +10,20 @@ class AppError extends Error {
 
 async function getJson(url) {
   let res;
-  try { res = await fetch(url, { signal: AbortSignal.timeout(8000) }); }
-  catch { throw new AppError('The weather service is unreachable right now. Please try again.', 502); }
-  if (!res.ok) throw new AppError('The weather service returned an error. Please try again.', 502);
+  try {
+    res = await fetch(url, {
+      headers: { 'User-Agent': 'weather-station-app/1.0' },
+      signal: AbortSignal.timeout(10000)
+    });
+  } catch (e) {
+    console.error('Fetch failed:', url, e.cause || e);
+    throw new AppError('The weather service is unreachable right now. Please try again.', 502);
+  }
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    console.error('Weather API error', res.status, url, text.slice(0, 300));
+    throw new AppError(`The weather service returned an error (HTTP ${res.status}). Please try again.`, 502);
+  }
   return res.json();
 }
 
